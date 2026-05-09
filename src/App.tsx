@@ -23,12 +23,6 @@ import type { MenuItem, OrderItem } from "./types";
 const App = () => {
   const [orderItems, setOrderItems] = useState<OrderItem[]>([]);
 
-  const deleteItem = (id: number) => {
-    setOrderItems((prev) =>
-      prev.filter((item) => item.id !== id)
-    );
-  };
-
   const menuItems: MenuItem[] = [
     {
       id: 1,
@@ -124,17 +118,21 @@ const App = () => {
     });
   };
 
-return (
-  <div className="app">
-    <h1>Fast Food Kiosk</h1>
+  const deleteItem = (id: number) => {
+    setOrderItems((prev) => prev.filter((item) => item.id !== id));
+  };
 
-    <div className="container">
-      <AddItems items={menuItems} onAdd={addItem} />
+  return (
+    <div className="app">
+      <h1>Fast Food Kiosk</h1>
 
-      <OrderDetails items={orderItems} onDelete={deleteItem} />
+      <div className="container">
+        <AddItems items={menuItems} onAdd={addItem} />
+
+        <OrderDetails items={orderItems} onDelete={deleteItem} />
+      </div>
     </div>
-  </div>
-);
+  );
 };
 
 export default App;

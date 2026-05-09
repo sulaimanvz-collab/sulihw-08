@@ -1,17 +1,19 @@
+import type { MenuItem } from "../../types";
+
 type Props = {
-  items: any[];
-  onAdd: (item: any) => void;
+  items: MenuItem[];
+  onAdd: (item: MenuItem) => void;
 };
 
 const AddItems = ({ items, onAdd }: Props) => {
   return (
     <div>
-      <h2>Add Items</h2>
+      <h2>Menu</h2>
 
       {items.map((item) => (
         <div key={item.id} onClick={() => onAdd(item)}>
-          <img src={item.image} width="80" />
-          <p>{item.name}</p>
+          <img src={item.image} alt={item.name} width="80" />
+          <h3>{item.name}</h3>
           <p>{item.price} KGS</p>
         </div>
       ))}

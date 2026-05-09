@@ -1,5 +1,7 @@
 import { useState } from "react";
 
+import AddItems from "./components/AddItems/AddItems";
+import OrderDetails from "./components/OrderDetails/OrderDetails";
 import "./App.css";
 
 import burgerImg from "./assets/burger.png";
@@ -20,6 +22,12 @@ import type { MenuItem, OrderItem } from "./types";
 
 const App = () => {
   const [orderItems, setOrderItems] = useState<OrderItem[]>([]);
+
+  const deleteItem = (id: number) => {
+    setOrderItems((prev) =>
+      prev.filter((item) => item.id !== id)
+    );
+  };
 
   const menuItems: MenuItem[] = [
     {
@@ -116,21 +124,17 @@ const App = () => {
     });
   };
 
-  return (
-    <div>
-      <h1>Fast Food Kiosk</h1>
+return (
+  <div className="app">
+    <h1>Fast Food Kiosk</h1>
 
-      {menuItems.map((item) => (
-        <div key={item.id} onClick={() => addItem(item)}>
-          <img src={item.image} alt={item.name} width="100" />
-          <h3>{item.name}</h3>
-          <p>{item.price} KGS</p>
-        </div>
-      ))}
+    <div className="container">
+      <AddItems items={menuItems} onAdd={addItem} />
 
-      <pre>{JSON.stringify(orderItems, null, 2)}</pre>
+      <OrderDetails items={orderItems} onDelete={deleteItem} />
     </div>
-  );
+  </div>
+);
 };
 
 export default App;

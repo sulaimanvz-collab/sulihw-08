@@ -1,3 +1,5 @@
+import { useState } from "react";
+
 import "./App.css";
 
 import burgerImg from "./assets/burger.png";
@@ -6,7 +8,7 @@ import sprite from "./assets/sprite.png";
 import fantaImg from "./assets/fanta.png";
 import friesImg from "./assets/fries.png";
 import pizzaImg from "./assets/pizza.png";
-import hotdogImg from "./assets/hotdog.png";
+import hotdogImg from "./assets/hot-dog.png";
 import blackteaImg from "./assets/black-tea.png";
 import donerImg from "./assets/doner.png";
 import bigdonerImg from "./assets/big-doner.png";
@@ -14,10 +16,11 @@ import liptongreenImg from "./assets/lipton-green.png";
 import liptonraspberryImg from "./assets/lipton-raspberry.png";
 import liptonpeachImg from "./assets/lipton-peach.png";
 
-
-import type { MenuItem } from "./types";
+import type { MenuItem, OrderItem } from "./types";
 
 const App = () => {
+  const [orderItems, setOrderItems] = useState<OrderItem[]>([]);
+
   const menuItems: MenuItem[] = [
     {
       id: 1,
@@ -99,17 +102,33 @@ const App = () => {
     },
   ];
 
+  const addItem = (item: MenuItem) => {
+    setOrderItems((prev) => {
+      const existingItem = prev.find((i) => i.id === item.id);
+
+      if (existingItem) {
+        return prev.map((i) =>
+          i.id === item.id ? { ...i, amount: i.amount + 1 } : i,
+        );
+      }
+
+      return [...prev, { ...item, amount: 1 }];
+    });
+  };
+
   return (
     <div>
       <h1>Fast Food Kiosk</h1>
 
       {menuItems.map((item) => (
-        <div key={item.id}>
+        <div key={item.id} onClick={() => addItem(item)}>
           <img src={item.image} alt={item.name} width="100" />
           <h3>{item.name}</h3>
           <p>{item.price} KGS</p>
         </div>
       ))}
+
+      <pre>{JSON.stringify(orderItems, null, 2)}</pre>
     </div>
   );
 };
